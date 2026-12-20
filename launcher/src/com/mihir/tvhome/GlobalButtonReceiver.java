@@ -36,6 +36,7 @@ public class GlobalButtonReceiver extends BroadcastReceiver {
             } catch (Throwable t) {
                 Log.w(TAG, "Could not self-heal accessibility on boot: " + t.getMessage());
             }
+            LocalAdbStarter.ensureVolumeDaemonAsync(context);
             return;
         }
 
