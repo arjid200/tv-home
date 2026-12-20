@@ -20,8 +20,8 @@ cmd.exe /c "`"$BT\d8.bat`" --min-api 30 --lib `"$JAR`" --output `"$tmpBuild\vol_
 
 $env:PATH = "C:\Users\Arjid\platform-tools;$env:PATH"
 adb connect $TvIp | Out-Null
-adb shell "pkill -f vol_daemon.jar 2>/dev/null"
+adb shell "pkill -x vol_daemon 2>/dev/null"
 adb push "$tmpBuild\vol_daemon.jar" /data/local/tmp/vol_daemon.jar
-adb shell "nohup sh -c 'CLASSPATH=/data/local/tmp/vol_daemon.jar app_process /system/bin VolumeHoldDaemon $EventDevice >/data/local/tmp/vol_daemon.log 2>&1' >/dev/null 2>&1 &"
+adb shell "setsid sh -c 'CLASSPATH=/data/local/tmp/vol_daemon.jar app_process /system/bin --nice-name=vol_daemon VolumeHoldDaemon $EventDevice >/data/local/tmp/vol_daemon.log 2>&1' </dev/null >/dev/null 2>&1 &"
 Start-Sleep -Seconds 1
 adb shell "cat /data/local/tmp/vol_daemon.log"
