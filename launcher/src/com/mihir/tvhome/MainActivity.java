@@ -128,6 +128,7 @@ public class MainActivity extends Activity {
         setContentView(buildUi());
         buildApps();
         ensureAccessibilityService();
+        LocalAdbStarter.ensureVolumeDaemonAsync(this);
 
         IntentFilter pf = new IntentFilter();
         pf.addAction(Intent.ACTION_PACKAGE_ADDED);
