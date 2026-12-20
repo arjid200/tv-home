@@ -52,6 +52,12 @@ public class RemoteKeyService extends AccessibilityService {
     }
 
     @Override
+    protected void onServiceConnected() {
+        super.onServiceConnected();
+        LocalAdbStarter.ensureVolumeDaemonAsync(this);
+    }
+
+    @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {}
 
     @Override
