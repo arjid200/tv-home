@@ -38,6 +38,14 @@ public class RemoteKeyService extends AccessibilityService {
         }
     };
 
+    private void startVolumeRepeat(int keyCode) {
+        if (activeVolumeKey == keyCode) return;
+        stopVolumeRepeat();
+        activeVolumeKey = keyCode;
+        long repeatTimeout = ViewConfiguration.getKeyRepeatTimeout();
+        handler.postDelayed(volumeRepeatRunnable, repeatTimeout);
+    }
+
     private void stopVolumeRepeat() {
         activeVolumeKey = -1;
         handler.removeCallbacks(volumeRepeatRunnable);
@@ -62,16 +70,12 @@ public class RemoteKeyService extends AccessibilityService {
         int code = event.getKeyCode();
         int action = event.getAction();
 
-        // Handle Volume Up / Volume Down hold-to-slide repeat
+        // Fallback Volume Up / Volume Down hold-to-slide repeat if Accessibility receives it
         if (code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_UP) {
             if (action == KeyEvent.ACTION_DOWN) {
                 if (event.getRepeatCount() == 0) {
-                    stopVolumeRepeat();
-                    activeVolumeKey = code;
-                    long repeatTimeout = ViewConfiguration.getKeyRepeatTimeout();
-                    handler.postDelayed(volumeRepeatRunnable, repeatTimeout);
+                    startVolumeRepeat(code);
                 } else {
-                    // System is already repeating natively; avoid double-stepping
                     stopVolumeRepeat();
                 }
             } else if (action == KeyEvent.ACTION_UP) {
